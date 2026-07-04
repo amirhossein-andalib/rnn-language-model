@@ -1,12 +1,14 @@
 # RNN Language Model — Persian Text Generation
 
+🌐 English | [فارسی](README.fa.md)
+
 A recurrent neural network language model for Persian
 text generation using LSTM and Simple RNN architectures.
 
 ## Features
 - Persian text preprocessing with Hazm
 - Custom vocabulary builder with special tokens (`<PAD>`, `<UNK>`, `<START>`, `<END>`)
-- Sentence-boundary-aware sequence generation (هر جمله جدا با `<START>`/`<END>` پردازش می‌شود)
+- Sentence-boundary-aware sequence generation (each sentence is processed separately with `<START>`/`<END>`)
 - Two model architectures:
   - LSTM (Long Short-Term Memory)
   - Simple RNN
@@ -21,13 +23,14 @@ text generation using LSTM and Simple RNN architectures.
 - Dropout (0.2)
 - Output Dense (vocab_size, Softmax)
 
-## Bug Fixes از نسخه‌ی اولیه
-- توکن‌های `<START>`/`<END>` قبلاً در دیکشنری واژگان رزرو شده بودند ولی
-  هیچ‌وقت در داده‌ی آموزشی استفاده نمی‌شدند (کل کورپوس بدون مرز جمله به‌هم
-  چسبیده بود). الان هر جمله جدا پردازش و با `<START>`/`<END>` مشخص می‌شود.
-- طول دنباله (`sequence_length`) در `generate_text` قبلاً هاردکد (۵) بود،
-  جدا از مقداری که مدل واقعاً با آن آموزش دیده بود — الان به‌صورت پارامتر
-  واقعی پاس داده می‌شود.
+## Bug Fixes from the Original Version
+- The `<START>`/`<END>` tokens were reserved in the vocabulary but
+  never actually used in the training data (the whole corpus was
+  concatenated with no sentence boundaries). Now each sentence is
+  processed separately and marked with `<START>`/`<END>`.
+- The sequence length (`sequence_length`) in `generate_text` was
+  hardcoded to 5, separate from the value the model was actually
+  trained with. It's now passed in as a real parameter.
 
 ## Installation
 ```
@@ -40,8 +43,9 @@ python main.py
 ```
 
 ## Note
-این یک دمو با کورپوس بسیار کوچک (۱۵ جمله) است؛ متن تولیدشده ممکن است
-کوتاه یا کمی نامنسجم باشد — این طبیعی و محدودیت اندازه‌ی داده است، نه باگ.
+This is a demo with a very small corpus (15 sentences); generated
+text may be short or somewhat incoherent — that's an inherent
+limitation of the tiny dataset, not a bug.
 
 ## Technologies
 - Python 3.x
